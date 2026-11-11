@@ -4,6 +4,9 @@ import static in.rcard.jug.flights.stage.Log.log;
 
 import in.rcard.jug.flights.domain.Airline;
 import in.rcard.jug.flights.domain.Money;
+import in.rcard.jug.flights.domain.ProviderResponse;
+import in.rcard.jug.flights.domain.ProviderResponse.Offer;
+import in.rcard.jug.flights.domain.ProviderResponse.SoldOut;
 import in.rcard.jug.flights.domain.Route;
 import in.rcard.jug.flights.port.FindOfferPort;
 import java.time.Duration;
@@ -30,7 +33,7 @@ public class FakeAirlineRepository implements FindOfferPort {
   }
 
   @Override
-  public Money findOffer(Route route) throws InterruptedException {
+  public ProviderResponse findOffer(Route route) throws InterruptedException {
     log("-> asking " + airline.name());
     try {
       Thread.sleep(delay);
@@ -40,8 +43,8 @@ public class FakeAirlineRepository implements FindOfferPort {
     }
     log("<- " + airline.name() + " answers: " + behavior);
     return switch (behavior) {
-      case OFFER -> price;
-      case SOLD_OUT -> throw new SoldOutException(airline);
+      case OFFER -> new Offer(airline, price);
+      case SOLD_OUT -> new SoldOut(airline);
       case DOWN -> throw new IllegalStateException(airline.name() + " returned HTTP 503");
     };
   }
