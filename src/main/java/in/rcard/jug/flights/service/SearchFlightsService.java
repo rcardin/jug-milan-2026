@@ -5,9 +5,7 @@ import in.rcard.jug.flights.domain.SearchOutcome;
 import in.rcard.jug.flights.port.FindOfferPort;
 import java.time.Duration;
 import java.util.List;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.StructuredTaskScope;
-import java.util.concurrent.StructuredTaskScope.Subtask;
 
 public class SearchFlightsService implements SearchFlightsUseCase {
 
@@ -20,17 +18,16 @@ public class SearchFlightsService implements SearchFlightsUseCase {
   }
 
   @Override
-  public SearchOutcome search(Route route) throws InterruptedException, ExecutionException {
+  public SearchOutcome search(Route route) throws InterruptedException {
+    var airlines = providers.stream().map(FindOfferPort::airline).toList();
+
     try (var scope = StructuredTaskScope.open(
+        new CollectResponses(airlines),
         config -> config.withName("flight-search").withTimeout(timeout))) {
-      var subtasks = providers.stream()
-          .map(provider -> scope.fork(() -> provider.findOffer(route)))
-          .toList();
 
-      scope.join();
+      providers.forEach(provider -> scope.fork(() -> provider.findOffer(route)));
 
-      var responses = subtasks.stream().map(Subtask::get).toList();
-      return SearchOutcome.of(responses);
+      return SearchOutcome.of(scope.join());
     }
   }
 }

@@ -13,7 +13,7 @@ public class Main {
   static final Route MILAN_TOKYO = new Route("MXP", "NRT");
 
   public static void main(String[] args) throws Exception {
-    var service = new SearchFlightsService(Scenarios.oneHangs(), Duration.ofSeconds(1));
+    var service = new SearchFlightsService(Scenarios.oneDownAndOneHangs(), Duration.ofSeconds(1));
 
     Stage.run(() -> show(service.search(MILAN_TOKYO)));
     // Stage.userGivesUpAfter(Duration.ofMillis(250), () -> show(service.search(MILAN_TOKYO)));
