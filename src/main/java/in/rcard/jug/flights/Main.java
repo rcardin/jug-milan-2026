@@ -15,7 +15,7 @@ public class Main {
   public static void main(String[] args) throws Exception {
     var service = new SearchFlightsService(Scenarios.oneDownAndOneHangs(), Duration.ofSeconds(1));
 
-    Stage.run(() -> show(service.search(MILAN_TOKYO)));
-    // Stage.userGivesUpAfter(Duration.ofMillis(250), () -> show(service.search(MILAN_TOKYO)));
+    // Stage.run(() -> show(service.search(MILAN_TOKYO)));
+    Stage.userGivesUpAfter(Duration.ofMillis(250), () -> show(service.search(MILAN_TOKYO)));
   }
 }
