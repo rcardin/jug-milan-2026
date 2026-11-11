@@ -1,0 +1,95 @@
+/* @theme catppuccin */
+/* Catppuccin for MARP. Mocha is the default flavor. Add `class: latte` for a weak projector. */
+@import 'default';
+
+:root {
+  --base: #1e1e2e; --mantle: #181825; --crust: #11111b;
+  --surface0: #313244; --surface1: #45475a; --overlay0: #6c7086;
+  --text: #cdd6f4; --subtext0: #a6adc8;
+  --blue: #89b4fa; --lavender: #b4befe; --sky: #89dceb; --teal: #94e2d5;
+  --green: #a6e3a1; --yellow: #f9e2af; --peach: #fab387; --red: #f38ba8;
+  --mauve: #cba6f7; --pink: #f5c2e7;
+}
+
+section.latte {
+  --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8;
+  --surface0: #ccd0da; --surface1: #bcc0cc; --overlay0: #9ca0b0;
+  --text: #4c4f69; --subtext0: #6c6f85;
+  --blue: #1e66f5; --lavender: #7287fd; --sky: #04a5e5; --teal: #179299;
+  --green: #40a02b; --yellow: #df8e1d; --peach: #fe640b; --red: #d20f39;
+  --mauve: #8839ef; --pink: #ea76cb;
+}
+
+section {
+  background: var(--base);
+  color: var(--text);
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.45;
+  padding: 56px 72px;
+  place-content: start stretch;
+}
+
+h1, h2, h3 { color: var(--mauve); font-weight: 700; margin: 0 0 0.6em 0; border: none; }
+h1 { font-size: 1.7em; }
+h2 { font-size: 1.25em; color: var(--blue); }
+h3 { font-size: 1em; color: var(--peach); }
+strong { color: var(--peach); font-weight: 700; }
+em { color: var(--yellow); font-style: normal; }
+a { color: var(--sky); text-decoration: none; }
+li { margin: 0.25em 0; }
+li::marker { color: var(--mauve); }
+blockquote { border-left: 6px solid var(--mauve); color: var(--subtext0); padding-left: 0.8em; margin: 0.8em 0; }
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', Menlo, monospace;
+  background: var(--surface0);
+  color: var(--green);
+  border-radius: 6px;
+  padding: 0.05em 0.3em;
+}
+pre {
+  background: var(--mantle);
+  border: 1px solid var(--surface0);
+  border-radius: 12px;
+  padding: 0.8em 1em;
+  font-size: 0.74em;
+  line-height: 1.4;
+}
+pre code { background: transparent; color: var(--text); padding: 0; }
+
+.hljs-keyword, .hljs-literal, .hljs-built_in { color: var(--mauve); }
+.hljs-type, .hljs-title.class_, .hljs-title { color: var(--yellow); }
+.hljs-title.function_ { color: var(--blue); }
+.hljs-string { color: var(--green); }
+.hljs-number { color: var(--peach); }
+.hljs-comment { color: var(--overlay0); font-style: italic; }
+.hljs-meta { color: var(--pink); }
+.hljs-params, .hljs-variable { color: var(--text); }
+
+table { border-collapse: collapse; font-size: 0.8em; margin-top: 0.4em; }
+th { background: var(--surface0); color: var(--lavender); border: none !important; text-align: left; padding: 0.4em 0.8em; }
+td { background: transparent; border: none !important; border-bottom: 1px solid var(--surface0) !important; padding: 0.4em 0.8em; }
+tr { background: transparent !important; }
+
+header, footer, section::after { color: var(--overlay0); font-size: 0.5em; }
+img { background: transparent; }
+
+/* Title slide */
+section.title { place-content: center stretch; }
+section.title h1 { font-size: 2.3em; margin-bottom: 0.1em; }
+section.title h2 { color: var(--text); font-weight: 400; font-size: 1.05em; }
+section.title p { color: var(--subtext0); font-size: 0.8em; margin-top: 2em; }
+
+/* Section divider */
+section.part { place-content: center stretch; background: var(--mantle); }
+section.part h1 { font-size: 2.1em; margin-bottom: 0.2em; }
+section.part p { color: var(--subtext0); }
+
+/* A slide that says "go to the editor" */
+section.live { place-content: center stretch; text-align: center; background: var(--crust); }
+section.live h1 { color: var(--green); font-size: 2em; }
+section.live p { color: var(--subtext0); }
+
+.small { font-size: 0.75em; color: var(--subtext0); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }

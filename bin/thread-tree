@@ -1,0 +1,58 @@
+#!/bin/sh
+# Prints the tree of threads of the running demo: who waits for whom.
+# Usage: bin/thread-tree   (while Main runs)
+pid=$(jcmd -l | grep 'in.rcard.jug.flights.Main' | cut -d' ' -f1)
+if [ -z "$pid" ]; then
+  echo "The demo is not running." >&2
+  exit 1
+fi
+dump="${TMPDIR:-/tmp}/flights-threads.json"
+jcmd "$pid" Thread.dump_to_file -format=json -overwrite "$dump" > /dev/null || exit 1
+python3 - "$dump" <<'PY'
+import json, sys
+
+dump = json.load(open(sys.argv[1]))["threadDump"]
+containers = dump["threadContainers"]
+by_tid = {}
+for c in containers:
+    for t in c["threads"]:
+        by_tid[str(t["tid"])] = t
+
+APP = "in.rcard.jug.flights"
+
+def where(thread):
+    """The first frame of our code, and the JDK frame where the thread waits."""
+    stack = thread.get("stack", [])
+    ours = next((f for f in stack if f.startswith(APP)), None)
+    waits = next((f for f in stack if "StructuredTaskScopeImpl.join(" in f or "java.lang.Thread.sleep(" in f), None)
+    parts = []
+    if waits:
+        parts.append("waits in " + waits.split("(")[0].split(".")[-2] + "." + waits.split("(")[0].split(".")[-1])
+    if ours:
+        parts.append("at " + ours.replace(APP + ".", ""))
+    return ", ".join(parts)
+
+def label(thread):
+    name = thread.get("name") or ("virtual-" + str(thread["tid"]))
+    return f'{name} (#{thread["tid"]})'
+
+def scopes_owned_by(tid):
+    return [c for c in containers if str(c.get("owner")) == str(tid) and c["threads"]]
+
+def show(thread, indent):
+    print(f'{indent}{label(thread)}  {where(thread)}')
+    for scope in scopes_owned_by(thread["tid"]):
+        name = scope["container"].split("@")[0].split("/")[0]
+        print(f'{indent}  scope {"(no name)" if name.startswith("java.") else name}')
+        for child in scope["threads"]:
+            show(child, indent + "    ")
+
+roots = [t for t in by_tid.values() if scopes_owned_by(t["tid"])]
+children = {str(t["tid"]) for r in roots for s in scopes_owned_by(r["tid"]) for t in s["threads"]}
+for root in roots:
+    if str(root["tid"]) not in children:
+        show(root, "")
+if not roots:
+    print("No thread owns a scope: the dump has no structure.")
+    print(f"({len(by_tid)} threads, all in flat containers)")
+PY

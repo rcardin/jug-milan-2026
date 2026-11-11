@@ -1,0 +1,6 @@
+#!/bin/sh
+# Builds the slides. Usage: bin/slides          (HTML, in slides/slides.html)
+#                           bin/slides --pdf    (PDF, in slides/slides.pdf)
+#                           bin/slides --watch  (live preview)
+cd "$(dirname "$0")/../slides" || exit 1
+exec marp --no-stdin --theme-set themes/catppuccin.css --allow-local-files "$@" slides.md

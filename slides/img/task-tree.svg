@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" font-family="Inter, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6c7086"/>
+    </marker>
+  </defs>
+  <!-- time axis -->
+  <line x1="60" y1="400" x2="1060" y2="400" stroke="#6c7086" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1060" y="424" fill="#6c7086" font-size="18" text-anchor="end">time</text>
+
+  <!-- parent -->
+  <rect x="60" y="30" width="980" height="50" rx="10" fill="#313244" stroke="#cba6f7" stroke-width="3"/>
+  <text x="80" y="62" fill="#cba6f7" font-size="22" font-weight="700">search(route)</text>
+  <text x="1020" y="62" fill="#a6adc8" font-size="18" text-anchor="end">the parent task</text>
+
+  <!-- scope -->
+  <rect x="150" y="100" width="780" height="280" rx="14" fill="#181825" stroke="#89b4fa" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="166" y="126" fill="#89b4fa" font-size="18">scope: open()</text>
+  <text x="914" y="126" fill="#89b4fa" font-size="18" text-anchor="end">close()</text>
+
+  <!-- subtasks -->
+  <g font-size="19" font-weight="600">
+    <rect x="190" y="142" width="170" height="34" rx="8" fill="#a6e3a1"/><text x="202" y="165" fill="#11111b">ITA</text>
+    <rect x="190" y="186" width="300" height="34" rx="8" fill="#a6e3a1"/><text x="202" y="209" fill="#11111b">Lufthansa</text>
+    <rect x="190" y="230" width="230" height="34" rx="8" fill="#f9e2af"/><text x="202" y="253" fill="#11111b">Ryanair</text>
+    <rect x="190" y="274" width="640" height="34" rx="8" fill="#f38ba8"/><text x="202" y="297" fill="#11111b">KLM</text>
+    <rect x="190" y="318" width="520" height="34" rx="8" fill="#a6e3a1"/><text x="202" y="341" fill="#11111b">Emirates</text>
+  </g>
+  <!-- join line -->
+  <line x1="850" y1="136" x2="850" y2="366" stroke="#fab387" stroke-width="3"/>
+  <text x="858" y="230" fill="#fab387" font-size="19" font-weight="700">join()</text>
+  <text x="858" y="254" fill="#a6adc8" font-size="15">or timeout</text>
+</svg>
