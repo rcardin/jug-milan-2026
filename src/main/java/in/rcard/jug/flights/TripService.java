@@ -1,5 +1,6 @@
 package in.rcard.jug.flights;
 
+import in.rcard.jug.flights.SearchForTripsPort.SearchResult;
 import java.util.List;
 
 public class TripService {
@@ -11,16 +12,15 @@ public class TripService {
   }
 
   public List<Trip> searchForTrips(Route route) {
-    SearchForTripsPort.SearchResult result = searchForTripsPort.searchForTrips(route);
-    if (result instanceof SearchForTripsPort.Found) {
-      return ((SearchForTripsPort.Found) result).trips;
-    } else if (result instanceof SearchForTripsPort.NoMatches) {
-      return List.of();
-    } else if (result instanceof SearchForTripsPort.TooBroad) {
-      return List.of();
-    } else {
-      return List.of();
+    SearchResult result = searchForTripsPort.searchForTrips(route);
+
+    switch (result) {
+      case SearchResult.Error error -> {}
+      case SearchResult.Found(List<Trip> trips) -> {}
+      case SearchResult.NoMatches noMatches -> {}
+      case SearchResult.TooBroad(int estimatedTotalResults) -> {}
     }
 
+    return List.of();
   }
 }
