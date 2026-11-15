@@ -1,0 +1,47 @@
+package in.rcard.jug.flights;
+
+import java.util.List;
+
+public interface SearchForTripsPort {
+  SearchResult searchForTrips(Route route);
+
+  class SearchResult {}
+  class Found extends SearchResult {
+    List<Trip> trips;
+  }
+  class NoMatches extends SearchResult {}
+  class TooBroad extends SearchResult {
+    int estimatedTotalResults;
+  }
+  class Error extends SearchResult {
+    String errorMessage;
+  }
+  class TimedOut extends SearchResult {
+    String errorMessage;
+  }
+
+//  class SearchResult {
+//    // FOUND, NO_MATCHES, TOO_BROAD, ERROR
+//    private final String status;
+//    private final List<Trip> trips; // If the status is ERROR or NO_MATCHES, this list will be null
+//    private final int estimatedTotalResults;
+//
+//    public SearchResult(String status, List<Trip> trips, int estimatedTotalResults) {
+//      this.status = status;
+//      this.trips = trips;
+//      this.estimatedTotalResults = estimatedTotalResults;
+//    }
+//
+//    public String getStatus() {
+//      return status;
+//    }
+//
+//    public List<Trip> getTrips() {
+//      return trips;
+//    }
+//
+//    public int getEstimatedTotalResults() {
+//      return estimatedTotalResults;
+//    }
+//  }
+}
