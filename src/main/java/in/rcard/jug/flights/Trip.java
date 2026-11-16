@@ -1,4 +1,6 @@
 package in.rcard.jug.flights;
 
-public class Trip {
+public record Trip() {
+
+    record Airline(String value) {}
 }

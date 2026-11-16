@@ -1,8 +1,8 @@
 package in.rcard.jug.flights;
 
-import java.util.List;
-
 import static in.rcard.jug.flights.SearchForTripsPort.SearchResult.*;
+
+import java.util.List;
 
 public interface SearchForTripsPort {
   SearchResult searchForTrips(Route route);
@@ -17,10 +17,11 @@ public interface SearchForTripsPort {
     record TooBroad(int estimatedTotalResults) implements SearchResult {}
 
     // A sealed extends the hierarchy
-    sealed interface Error extends SearchResult { }
-    record TimedOut(String errorMessage) implements Error {}
+    sealed interface Error extends SearchResult {}
 
+    record TimedOut() implements Error {}
 
+    record UnexpectedError(String errorMessage) implements Error {}
   }
 
   //  class SearchResult {}
