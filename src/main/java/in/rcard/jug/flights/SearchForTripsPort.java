@@ -3,9 +3,10 @@ package in.rcard.jug.flights;
 import static in.rcard.jug.flights.SearchForTripsPort.SearchResult.*;
 
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 
 public interface SearchForTripsPort {
-  SearchResult searchForTrips(Route route);
+  SearchResult searchForTrips(Route route) throws ExecutionException, InterruptedException;
 
   sealed interface SearchResult permits SearchResult.Error, Found, NoMatches, TooBroad {
 

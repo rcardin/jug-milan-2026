@@ -1,6 +1,6 @@
 package in.rcard.jug.flights;
 
-public record Trip() {
+import java.time.Duration;
 
-    record Airline(String value) {}
+public record Trip() {
 }

@@ -93,3 +93,51 @@ section.live p { color: var(--subtext0); }
 
 .small { font-size: 0.75em; color: var(--subtext0); }
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; }
+
+/* JUG Milano logo. The image has a white background, so it sits on a white card. */
+section::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  right: 40px;
+  width: 62px;
+  height: 92px;
+  border-radius: 12px;
+  background: #ffffff url('img/jug-milano.png') center / 74% auto no-repeat;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+section.title::before {
+  top: 50%;
+  right: 84px;
+  transform: translateY(-50%);
+  width: 270px;
+  height: 400px;
+  border-radius: 32px;
+}
+section.title h1, section.title h2, section.title p { max-width: 800px; }
+section.plain::before { display: none; }
+
+/* Agenda */
+section.agenda ol { font-size: 1.15em; line-height: 1.7; margin-top: 0.2em; }
+section.agenda li::marker { color: var(--peach); font-weight: 700; }
+
+/* Who I am */
+.who { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: center; margin-top: 0.6em; }
+.who img { width: 300px; height: 300px; object-fit: cover; border-radius: 50%; border: 6px solid var(--mauve); }
+.who h2 { color: var(--text); font-size: 1.5em; margin-bottom: 0.3em; }
+.who ul { padding-left: 1em; }
+
+/* QR codes */
+.qr-grid { display: grid; gap: 36px; margin-top: 0.8em; text-align: center; }
+.qr-grid.four { grid-template-columns: repeat(4, 1fr); }
+.qr-grid.two { grid-template-columns: repeat(2, 1fr); gap: 72px; }
+.qr-grid img { width: 100%; max-width: 250px; background: #ffffff; padding: 12px; border-radius: 18px; box-sizing: border-box; image-rendering: pixelated; }
+.qr-grid.two img { max-width: 270px; }
+.qr-grid h3 { margin: 0.5em 0 0.1em 0; font-size: 1em; }
+.qr-grid p { margin: 0; font-size: 0.62em; color: var(--subtext0); }
+.qr-grid.two p { font-size: 0.72em; line-height: 1.35; }
+
+/* Big closing slide */
+section.questions { place-content: center stretch; text-align: center; }
+section.questions h1 { font-size: 3.2em; margin-bottom: 0.2em; }
+section.questions p { color: var(--subtext0); }
